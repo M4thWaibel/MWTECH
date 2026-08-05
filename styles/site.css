@@ -1,0 +1,365 @@
+/* ============================================================================
+   MWTECH — landing page institucional
+   Composição das seções. Ritmo definido pelo sistema:
+   hero escuro → serviços claro → método escuro → projetos escuro afundado →
+   sobre claro → contato escuro → rodapé afundado.
+   ========================================================================== */
+
+.mw-skip-link {
+  position: absolute;
+  left: var(--space-6);
+  top: var(--space-3);
+  z-index: 60;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface-card);
+  border: var(--border-w) solid var(--border-brand);
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  font-size: var(--text-body-sm);
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+.mw-skip-link:focus-visible { transform: translateY(0); }
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+
+.mw-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  background: var(--surface-overlay);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+  border-bottom: var(--border-w) solid var(--border-subtle);
+}
+
+.mw-header__inner { display: flex; align-items: center; gap: var(--space-7); }
+
+.mw-logo { display: flex; align-items: center; gap: var(--space-4); flex: 0 0 auto; }
+.mw-logo__symbol { height: 32px; width: auto; display: block; }
+.mw-logo__rule { width: 1px; height: 24px; background: var(--border-default); }
+.mw-logo__wordmark { height: 15px; width: auto; display: block; }
+
+.mw-nav { display: flex; gap: var(--space-6); margin-right: auto; }
+
+.mw-nav__link {
+  font-size: var(--text-body-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+.mw-nav__link:hover { color: var(--text-strong); }
+
+/* CTA repetido dentro do painel de menu — só aparece no mobile. */
+.mw-nav__cta { display: none; }
+
+.mw-header__phone {
+  font-size: var(--text-body-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.mw-header__phone:hover { color: var(--text-strong); }
+
+.mw-header__cta { flex: 0 0 auto; }
+
+/* Botão do menu — só existe abaixo de 960px. */
+.mw-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  background: transparent;
+  border: var(--border-w) solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  cursor: pointer;
+}
+.mw-menu-toggle:hover { border-color: var(--border-strong); }
+.mw-menu-toggle .mw-icon--close,
+.mw-menu-toggle[aria-expanded="true"] .mw-icon--open { display: none; }
+.mw-menu-toggle[aria-expanded="true"] .mw-icon--close { display: block; }
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+
+.mw-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-12) var(--section-y-compact);
+}
+
+.mw-hero__glow {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 620px;
+  pointer-events: none;
+}
+
+.mw-hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.mw-hero__copy { display: flex; flex-direction: column; gap: var(--space-6); }
+
+.mw-hero__title {
+  font-size: var(--text-display-l);
+  line-height: var(--lh-display-l);
+  letter-spacing: var(--track-display);
+}
+
+.mw-hero__lead {
+  font: var(--font-lead-text);
+  color: var(--text-muted);
+  max-width: var(--measure-lead);
+}
+
+.mw-actions { display: flex; gap: var(--gap-inline); flex-wrap: wrap; }
+
+.mw-chips { display: flex; gap: var(--space-2); flex-wrap: wrap; padding-top: var(--space-2); }
+
+/* Painel "Como a MWTECH atua" */
+.mw-hero__panel { gap: var(--space-6); box-shadow: var(--shadow-lg), var(--inner-top); }
+
+.mw-hero__panel-head { display: flex; align-items: center; gap: var(--space-3); }
+.mw-hero__panel-head img { height: 28px; width: auto; display: block; }
+
+.mw-hero__panel-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.mw-pillars { display: grid; gap: var(--space-5); }
+.mw-pillar { display: flex; gap: var(--space-4); }
+.mw-pillar__body { display: flex; flex-direction: column; gap: 2px; }
+.mw-pillar__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: 15px;
+  color: var(--text-strong);
+}
+.mw-pillar__text { font: var(--font-body-text-sm); color: var(--text-muted); }
+
+/* ── Cabeçalho de seção ───────────────────────────────────────────────── */
+
+.mw-section__head { display: flex; flex-direction: column; gap: var(--gap-stack); max-width: 720px; }
+.mw-section__head--narrow { max-width: 640px; }
+
+.mw-section__title {
+  font-size: var(--text-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--track-heading);
+}
+
+.mw-section__lead { font: var(--font-lead-text); color: var(--text-muted); }
+.mw-section__lead a { font-weight: var(--fw-medium); }
+
+.mw-stack { display: flex; flex-direction: column; gap: var(--space-8); }
+.mw-stack--lg { gap: var(--space-9); }
+.mw-stack--sm { gap: var(--space-7); }
+
+/* ── Serviços e projetos ──────────────────────────────────────────────── */
+
+.mw-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-grid); }
+
+.mw-card__title {
+  font-size: var(--text-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+}
+
+.mw-card__text { font: var(--font-body-text-sm); color: var(--text-muted); }
+.mw-card__text strong { color: var(--text-strong); font-weight: var(--fw-semibold); }
+
+.mw-card__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.mw-card__tags {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: var(--gap-stack);
+  border-top: var(--border-w) solid var(--border-subtle);
+}
+
+/* ── Método ───────────────────────────────────────────────────────────── */
+
+.mw-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap-grid); }
+
+/* ── Sobre ────────────────────────────────────────────────────────────── */
+
+.mw-about { display: grid; grid-template-columns: 1fr 0.8fr; gap: var(--space-10); align-items: start; }
+.mw-about__copy { display: flex; flex-direction: column; gap: var(--space-5); }
+.mw-about__title { font-size: var(--text-h1); line-height: var(--lh-h1); max-width: 560px; }
+.mw-about__lead { font: var(--font-lead-text); color: var(--text-muted); max-width: var(--measure-prose); }
+.mw-about__text { font: var(--font-body-text); color: var(--text-muted); max-width: var(--measure-prose); }
+
+.mw-about__panel { gap: var(--space-6); box-shadow: var(--shadow-light-md); }
+.mw-about__panel .mw-hairline { margin: 0; }
+.mw-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+
+.mw-claims { display: grid; gap: var(--gap-stack); }
+.mw-claim {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: var(--text-body-sm);
+  color: var(--text-body);
+}
+.mw-claim .mw-icon { color: var(--accent); }
+
+/* ── Contato ──────────────────────────────────────────────────────────── */
+
+.mw-contact { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--space-10); align-items: start; }
+.mw-contact__copy { display: flex; flex-direction: column; gap: var(--space-6); }
+.mw-contact__lead { font: var(--font-body-text); color: var(--text-muted); max-width: var(--measure-lead); }
+
+.mw-channels { display: grid; gap: var(--gap-inline); }
+
+.mw-channel {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-stack);
+  border: var(--border-w) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  color: var(--text-strong);
+  transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+}
+.mw-channel:hover {
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--text-strong) 4%, transparent);
+  color: var(--text-strong);
+}
+.mw-channel .mw-icon { color: var(--accent); }
+
+.mw-channel__body { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.mw-channel__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.mw-channel__value { font-size: var(--text-body-sm); color: var(--text-strong); overflow-wrap: anywhere; }
+
+.mw-form { gap: var(--space-5); box-shadow: var(--shadow-md), var(--inner-top); }
+.mw-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-stack); }
+.mw-form__footer { display: flex; align-items: center; gap: var(--gap-stack); flex-wrap: wrap; }
+
+.mw-form__status {
+  font-size: var(--text-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-muted);
+}
+.mw-form__status[data-state="error"] { color: var(--status-danger); }
+.mw-form__status[data-state="ok"] { color: var(--status-success); }
+.mw-form__status:empty { display: none; }
+
+/* ── Rodapé ───────────────────────────────────────────────────────────── */
+
+.mw-footer {
+  background: var(--bg-sunken);
+  border-top: var(--border-w) solid var(--border-subtle);
+  padding-block: var(--space-9) var(--space-6);
+}
+
+.mw-footer__inner { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-8); }
+.mw-footer__brand { display: flex; flex-direction: column; gap: var(--gap-stack); max-width: 300px; }
+.mw-footer__marks { display: flex; align-items: center; gap: var(--space-3); }
+.mw-footer__marks img:first-child { height: 26px; width: auto; display: block; }
+.mw-footer__marks img:last-child { height: 13px; width: auto; display: block; }
+.mw-footer__text { font: var(--font-body-text-sm); color: var(--text-muted); }
+.mw-footer__signature { font-family: var(--font-mono); font-size: var(--text-mono-label); color: var(--text-faint); }
+
+/* ============================================================================
+   Responsivo
+   O template do design system é desenhado no desktop (grids fixos de 3 e 5
+   colunas). Abaixo, os pontos de quebra que a implementação acrescenta.
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .mw-hero__inner { grid-template-columns: 1fr; gap: var(--space-9); }
+  .mw-about,
+  .mw-contact { grid-template-columns: 1fr; gap: var(--space-9); }
+  .mw-steps { grid-template-columns: repeat(3, 1fr); row-gap: var(--space-8); }
+}
+
+@media (max-width: 960px) {
+  .mw-header__inner { gap: var(--space-4); }
+  .mw-header__phone,
+  .mw-header__cta { display: none; }
+  .mw-menu-toggle { display: inline-flex; }
+
+  /* Menu em painel: fecha o header e abre uma coluna logo abaixo dele. */
+  .mw-nav {
+    display: none;
+    position: fixed;
+    inset: var(--header-h) 0 auto 0;
+    flex-direction: column;
+    gap: 0;
+    margin-right: 0;
+    padding: var(--space-4) var(--container-pad) var(--space-6);
+    background: var(--bg-raised);
+    border-bottom: var(--border-w) solid var(--border-subtle);
+    box-shadow: var(--shadow-lg);
+  }
+  .mw-nav[data-open="true"] { display: flex; }
+  .mw-nav__link {
+    padding-block: var(--space-4);
+    font-size: var(--text-body-md);
+    border-bottom: var(--border-w) solid var(--border-subtle);
+  }
+  .mw-nav__cta { display: inline-flex; margin-top: var(--space-5); width: 100%; }
+
+  .mw-grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+  :root { --container-pad: var(--space-5); }
+
+  .mw-section { padding-block: var(--space-11); }
+  .mw-hero { padding-block: var(--space-9) var(--space-11); }
+
+  .mw-hero__title { font-size: var(--text-h1); line-height: var(--lh-h1); }
+  .mw-section__title,
+  .mw-about__title { font-size: var(--text-h2); line-height: var(--lh-h2); }
+  .mw-hero__lead,
+  .mw-section__lead { font-size: var(--text-body-md); }
+
+  .mw-grid-3,
+  .mw-steps { grid-template-columns: 1fr; }
+  .mw-steps { row-gap: var(--space-7); }
+
+  .mw-card,
+  .mw-hero__panel,
+  .mw-about__panel,
+  .mw-form { padding: var(--space-6); }
+  .mw-card--rule::before { left: var(--space-5); right: var(--space-5); }
+
+  .mw-form__row { grid-template-columns: 1fr; }
+  .mw-actions .mw-btn { width: 100%; }
+
+  .mw-footer__inner { flex-direction: column; align-items: flex-start; gap: var(--space-7); }
+}
+
+@media (max-width: 420px) {
+  .mw-stats { grid-template-columns: 1fr; }
+  .mw-logo__rule { display: none; }
+}

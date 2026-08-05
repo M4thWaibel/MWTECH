@@ -1,0 +1,62 @@
+# robots.txt — mwaibel.com.br (LP da MWTECH)
+# RFC 9309. Política: site institucional público, tudo liberado.
+#
+# Os user-agents abaixo são redundantes com o `User-agent: *` — estão
+# explícitos de propósito, para que a política seja legível por quem audita e
+# para não depender de cada crawler interpretar o curinga.
+
+User-agent: *
+Allow: /
+# Content Signals (contentsignals.org / draft-romm-aipref-contentsignals).
+# search    = aparecer em busca e em respostas com citação
+# ai-input  = servir de contexto para uma resposta gerada
+# ai-train  = compor base de treino de modelo
+# Tudo `yes`: a página é material de marketing público, e a MWTECH vende
+# justamente IA aplicada — ser encontrável por esses sistemas é o objetivo.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+# ── OpenAI ────────────────────────────────────────────────────────────
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-AdsBot
+Allow: /
+
+# ── Anthropic ─────────────────────────────────────────────────────────
+# Tokens conforme a documentação atual da Anthropic. O scanner sugeria
+# `Claude-Web`, que não consta mais entre os crawlers documentados.
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# ── Google ────────────────────────────────────────────────────────────
+# Google-Extended não é um crawler: é o token que controla o uso do
+# conteúdo em Gemini e na AI Overviews.
+User-agent: Google-Extended
+Allow: /
+
+# ── Outros ────────────────────────────────────────────────────────────
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://mwaibel.com.br/sitemap.xml

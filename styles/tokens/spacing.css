@@ -1,0 +1,30 @@
+:root {
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+  --space-13: 128px;
+
+  /* Rhythm */
+  --gap-inline: var(--space-3); /* chips, botões lado a lado */
+  --gap-stack: var(--space-4); /* texto dentro de um card */
+  --gap-grid: var(--space-6); /* entre cards */
+  /* section-y: respiro vertical de seção (desktop) */
+  --section-y: var(--space-13);
+  --section-y-compact: var(--space-11);
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-narrow: 880px;
+  --container-pad: var(--space-6);
+  --header-h: 72px;
+}

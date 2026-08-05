@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MWTECH — Tecnologia construída para funcionar</title>
+<meta name="description" content="A MWTECH desenvolve sistemas, automações, agentes de IA e infraestruturas sob medida — do diagnóstico da operação ao ambiente rodando em produção, com Django, React e Docker.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="assets/mw-symbol.svg" type="image/svg+xml">
+<link rel="canonical" href="https://mwaibel.com.br/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="MWTECH">
+<meta property="og:url" content="https://mwaibel.com.br/">
+<meta property="og:title" content="MWTECH — Tecnologia construída para funcionar">
+<meta property="og:description" content="Sistemas, automações, agentes de IA, infraestrutura e consultoria técnica para operações que precisam funcionar.">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+
+<link rel="stylesheet" href="styles/tokens/fonts.css">
+<link rel="stylesheet" href="styles/tokens/colors.css">
+<link rel="stylesheet" href="styles/tokens/typography.css">
+<link rel="stylesheet" href="styles/tokens/spacing.css">
+<link rel="stylesheet" href="styles/tokens/radius.css">
+<link rel="stylesheet" href="styles/tokens/elevation.css">
+<link rel="stylesheet" href="styles/tokens/motion.css">
+<link rel="stylesheet" href="styles/tokens/surfaces.css">
+<link rel="stylesheet" href="styles/tokens/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/site.css">
+
+<script src="scripts/site.js" defer></script>
+
+<!-- Dados estruturados (schema.org). É o que buscadores e assistentes de IA
+     realmente leem para entender quem é a empresa, o que ela faz e como
+     contatá-la. Manter em sincronia com a copy da página. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://mwaibel.com.br/#mwtech",
+  "name": "MWTECH",
+  "slogan": "Tecnologia construída para funcionar",
+  "description": "A MWTECH desenvolve sistemas, automações, agentes de IA e infraestruturas sob medida — do diagnóstico da operação ao ambiente rodando em produção, com Django, React e Docker.",
+  "url": "https://mwaibel.com.br/",
+  "logo": "https://mwaibel.com.br/assets/mw-symbol.svg",
+  "image": "https://mwaibel.com.br/assets/mw-symbol.svg",
+  "inLanguage": "pt-BR",
+  "email": "mat.waibel@gmail.com",
+  "telephone": "+55-15-99155-2928",
+  "priceRange": "$$",
+  "areaServed": { "@type": "Country", "name": "Brasil" },
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Mathias Waibel",
+    "jobTitle": "Desenvolvedor de software e infraestrutura",
+    "sameAs": "https://linkedin.com/in/mathias-waibel"
+  },
+  "knowsAbout": [
+    "Django", "React", "Next.js", "Docker", "PostgreSQL",
+    "Model Context Protocol", "n8n", "CI/CD", "Infraestrutura Linux"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Serviços da MWTECH",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Desenvolvimento de sistemas", "description": "ERPs, portais e plataformas SaaS em Django e React, com regras de negócio, autenticação e dashboards." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sites e plataformas", "description": "Sites institucionais e áreas logadas em Next.js e Tailwind, com SEO técnico, Core Web Vitals e deploy contínuo." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automações e integrações", "description": "Rotinas manuais viram processos: n8n, webhooks, APIs de terceiros e scripts Python conectando seus sistemas." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Infraestrutura e cloud", "description": "VPS Linux, Docker, Traefik e nginx com CI/CD em GitHub Actions, rede privada e ambientes documentados." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultoria e diagnóstico", "description": "Auditoria de segurança, análise de dados e um plano de evolução com riscos e custos priorizados." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IA aplicada e agentes", "description": "Servidores MCP, agentes e engenharia de prompt para que a IA opere seus sistemas — não apenas responda perguntas." } }
+    ]
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "mat.waibel@gmail.com",
+    "telephone": "+55-15-99155-2928",
+    "availableLanguage": "Portuguese"
+  },
+  "sameAs": ["https://linkedin.com/in/mathias-waibel"]
+}
+</script>
+</head>
+<body>
+
+<!-- Sprite de ícones — Lucide 0.469.0. Um <symbol> por ícone usado na página;
+     o traço vem do CSS (.mw-icon), então tudo herda currentColor. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-search-check" viewBox="0 0 24 24"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+  <symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+
+<a class="mw-skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- ── Header ───────────────────────────────────────────────────────── -->
+<header class="mw-header">
+  <div class="mw-container mw-header__inner">
+    <a class="mw-logo" href="#" aria-label="MWTECH — início">
+      <img class="mw-logo__symbol" src="assets/mw-symbol.svg" alt="" width="250" height="250">
+      <span class="mw-logo__rule" aria-hidden="true"></span>
+      <img class="mw-logo__wordmark" src="assets/mw-wordmark.svg" alt="MWTECH" width="290" height="42">
+    </a>
+
+    <button class="mw-menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu">
+      <svg class="mw-icon mw-icon--open" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="mw-icon mw-icon--close" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+
+    <nav class="mw-nav" id="nav-principal" aria-label="Navegação principal">
+      <a class="mw-nav__link" href="#servicos">Serviços</a>
+      <a class="mw-nav__link" href="#metodo">Método</a>
+      <a class="mw-nav__link" href="#projetos">Projetos</a>
+      <a class="mw-nav__link" href="#sobre">Sobre</a>
+      <a class="mw-nav__link" href="#contato">Contato</a>
+      <a class="mw-btn mw-btn--primary mw-btn--sm mw-nav__cta" href="#contato">Falar com a MWTECH</a>
+    </nav>
+
+    <a class="mw-header__phone" href="tel:+5515991552928">(15) 99155-2928</a>
+    <a class="mw-btn mw-btn--primary mw-btn--sm mw-header__cta" href="#contato">Falar com a MWTECH</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ── 01 · Hero ────────────────────────────────────────────────────── -->
+<section class="mw-hero mw-grid-bg">
+  <span class="mw-hero__glow mw-glow-bg" aria-hidden="true"></span>
+  <div class="mw-container mw-hero__inner">
+
+    <div class="mw-hero__copy">
+      <span class="mw-eyebrow">01 / MWTECH</span>
+      <h1 class="mw-hero__title">Tecnologia construída<br>para funcionar</h1>
+      <p class="mw-hero__lead">Desenvolvemos sistemas, automações, agentes de IA e infraestruturas sob medida — do diagnóstico da operação ao ambiente rodando em produção, com Django, React e Docker.</p>
+
+      <div class="mw-actions">
+        <a class="mw-btn mw-btn--primary mw-btn--lg" href="#contato">Solicitar diagnóstico</a>
+        <a class="mw-btn mw-btn--secondary mw-btn--lg" href="#projetos">Ver projetos</a>
+      </div>
+
+      <div class="mw-chips">
+        <span class="mw-tag mw-tag--filled">Desenvolvimento</span>
+        <span class="mw-tag mw-tag--filled">Automações</span>
+        <span class="mw-tag mw-tag--filled">Infraestrutura</span>
+        <span class="mw-tag mw-tag--filled">IA e agentes</span>
+        <span class="mw-tag mw-tag--filled">Consultoria</span>
+      </div>
+    </div>
+
+    <div class="mw-card mw-card--rule mw-hero__panel">
+      <div class="mw-hero__panel-head">
+        <img src="assets/mw-symbol.svg" alt="" width="250" height="250">
+        <span class="mw-hero__panel-title">Como a MWTECH atua</span>
+      </div>
+
+      <div class="mw-pillars">
+        <div class="mw-pillar">
+          <span class="mw-icon-box mw-icon-box--sm"><svg class="mw-icon" aria-hidden="true"><use href="#i-search-check"/></svg></span>
+          <div class="mw-pillar__body">
+            <span class="mw-pillar__title">Entendemos o problema</span>
+            <span class="mw-pillar__text">Levantamos a operação, os dados e o sistema atual antes de escrever código.</span>
+          </div>
+        </div>
+        <div class="mw-pillar">
+          <span class="mw-icon-box mw-icon-box--sm"><svg class="mw-icon" aria-hidden="true"><use href="#i-workflow"/></svg></span>
+          <div class="mw-pillar__body">
+            <span class="mw-pillar__title">Estruturamos a solução</span>
+            <span class="mw-pillar__text">Modelagem de dados, API, interface e infraestrutura definidas por escrito.</span>
+          </div>
+        </div>
+        <div class="mw-pillar">
+          <span class="mw-icon-box mw-icon-box--sm"><svg class="mw-icon" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+          <div class="mw-pillar__body">
+            <span class="mw-pillar__title">Acompanhamos a implementação</span>
+            <span class="mw-pillar__text">Deploy em VPS ou cloud, CI/CD, runbook e documentação de entrega.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 02 · Serviços (fundo claro) ──────────────────────────────────── -->
+<section class="mw-section mw-section--light" id="servicos" data-theme="light">
+  <div class="mw-container mw-stack">
+
+    <div class="mw-section__head">
+      <span class="mw-eyebrow mw-eyebrow--plain">02 / Serviços</span>
+      <h2 class="mw-section__title">O que a MWTECH entrega</h2>
+      <p class="mw-section__lead">Seis frentes que se combinam conforme o problema — do diagnóstico à operação em produção. <a href="#contato">Solicitar diagnóstico →</a></p>
+    </div>
+
+    <div class="mw-grid-3">
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-icon-box"><svg class="mw-icon mw-icon--lg" aria-hidden="true"><use href="#i-code-xml"/></svg></span>
+        <h3 class="mw-card__title">Desenvolvimento de sistemas</h3>
+        <p class="mw-card__text">ERPs, portais e plataformas SaaS em Django e React, com regras de negócio, autenticação e dashboards.</p>
+      </article>
+
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-icon-box"><svg class="mw-icon mw-icon--lg" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <h3 class="mw-card__title">Sites e plataformas</h3>
+        <p class="mw-card__text">Sites institucionais e áreas logadas em Next.js e Tailwind, com SEO técnico, Core Web Vitals e deploy contínuo.</p>
+      </article>
+
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-icon-box"><svg class="mw-icon mw-icon--lg" aria-hidden="true"><use href="#i-workflow"/></svg></span>
+        <h3 class="mw-card__title">Automações e integrações</h3>
+        <p class="mw-card__text">Rotinas manuais viram processos: n8n, webhooks, APIs de terceiros e scripts Python conectando seus sistemas.</p>
+      </article>
+
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-icon-box"><svg class="mw-icon mw-icon--lg" aria-hidden="true"><use href="#i-server"/></svg></span>
+        <h3 class="mw-card__title">Infraestrutura e cloud</h3>
+        <p class="mw-card__text">VPS Linux, Docker, Traefik e nginx com CI/CD em GitHub Actions, rede privada e ambientes documentados.</p>
+      </article>
+
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-icon-box"><svg class="mw-icon mw-icon--lg" aria-hidden="true"><use href="#i-search-check"/></svg></span>
+        <h3 class="mw-card__title">Consultoria e diagnóstico</h3>
+        <p class="mw-card__text">Auditoria de segurança, análise de dados e um plano de evolução com riscos e custos priorizados.</p>
+      </article>
+
+      <article class="mw-card mw-card--interactive mw-card--brand">
+        <span class="mw-icon-box"><svg class="mw-icon mw-icon--lg" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+        <h3 class="mw-card__title">IA aplicada e agentes</h3>
+        <p class="mw-card__text">Servidores MCP, agentes e engenharia de prompt para que a IA opere seus sistemas — não apenas responda perguntas.</p>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 03 · Método ──────────────────────────────────────────────────── -->
+<section class="mw-section mw-section--divided mw-dots-bg" id="metodo">
+  <div class="mw-container mw-stack mw-stack--lg">
+
+    <div class="mw-section__head mw-section__head--narrow">
+      <span class="mw-eyebrow mw-eyebrow--plain">03 / Forma de trabalho</span>
+      <h2 class="mw-section__title">Do problema à solução digital</h2>
+    </div>
+
+    <ol class="mw-steps mw-list-reset">
+      <li class="mw-step mw-step--active">
+        <span class="mw-step__index">01</span>
+        <span class="mw-step__title">Diagnóstico</span>
+        <span class="mw-step__text">Entendemos a operação, o sistema atual e onde ele trava.</span>
+      </li>
+      <li class="mw-step mw-step--active">
+        <span class="mw-step__index">02</span>
+        <span class="mw-step__title">Planejamento</span>
+        <span class="mw-step__text">Escopo, prioridades, prazo e custo definidos por escrito.</span>
+      </li>
+      <li class="mw-step">
+        <span class="mw-step__index">03</span>
+        <span class="mw-step__title">Desenvolvimento</span>
+        <span class="mw-step__text">Entregas em ciclos curtos, revisáveis a cada semana.</span>
+      </li>
+      <li class="mw-step">
+        <span class="mw-step__index">04</span>
+        <span class="mw-step__title">Entrega</span>
+        <span class="mw-step__text">Virada em produção com documentação e treinamento.</span>
+      </li>
+      <li class="mw-step">
+        <span class="mw-step__index">05</span>
+        <span class="mw-step__title">Evolução</span>
+        <span class="mw-step__text">Monitoramento, ajustes e melhorias contínuas.</span>
+      </li>
+    </ol>
+
+  </div>
+</section>
+
+<!-- ── 04 · Projetos ────────────────────────────────────────────────── -->
+<section class="mw-section mw-section--divided mw-section--sunken" id="projetos">
+  <div class="mw-container mw-stack mw-stack--sm">
+
+    <div class="mw-section__head">
+      <span class="mw-eyebrow mw-eyebrow--plain">04 / Projetos e experiências</span>
+      <h2 class="mw-section__title">Problema, solução e resultado</h2>
+    </div>
+
+    <div class="mw-grid-3">
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-card__kicker">Case 01 · Sistemas</span>
+        <h3 class="mw-card__title">ERP de estoque, vendas e clientes</h3>
+        <p class="mw-card__text">Controle feito em planilhas virou um sistema único com validações e feedback em tempo real. Resultado: <strong>−30% nos erros operacionais</strong>.</p>
+        <div class="mw-card__tags">
+          <span class="mw-tag">Next.js</span>
+          <span class="mw-tag">SQL</span>
+          <span class="mw-tag">Python</span>
+        </div>
+      </article>
+
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-card__kicker">Case 02 · IA e agentes</span>
+        <h3 class="mw-card__title">Servidor MCP para gestão de projetos</h3>
+        <p class="mw-card__text">Servidor MCP próprio expondo <strong>19 ferramentas</strong>: um agente cria, move e consulta itens do sistema em linguagem natural, sem interface.</p>
+        <div class="mw-card__tags">
+          <span class="mw-tag">FastMCP</span>
+          <span class="mw-tag">Django</span>
+          <span class="mw-tag">PostgreSQL</span>
+        </div>
+      </article>
+
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-card__kicker">Case 03 · Infraestrutura</span>
+        <h3 class="mw-card__title">8 servidores em 3 camadas</h3>
+        <p class="mw-card__text">Parque de <strong>8 VPS</strong> consolidado em homologação, aplicação e dados, com CI/CD versionado, rede privada e runbook de deploy.</p>
+        <div class="mw-card__tags">
+          <span class="mw-tag">Docker</span>
+          <span class="mw-tag">GitHub Actions</span>
+          <span class="mw-tag">WireGuard</span>
+        </div>
+      </article>
+
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-card__kicker">Case 04 · Automações</span>
+        <h3 class="mw-card__title">Onboarding de clientes sem trabalho manual</h3>
+        <p class="mw-card__text">Cadastro e assinatura de contrato integrados de ponta a ponta: um formulário dispara o fluxo entre ERP e plataforma de assinatura.</p>
+        <div class="mw-card__tags">
+          <span class="mw-tag">n8n</span>
+          <span class="mw-tag">Webhooks</span>
+          <span class="mw-tag">Cloudflare</span>
+        </div>
+      </article>
+
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-card__kicker">Case 05 · Dados e diagnóstico</span>
+        <h3 class="mw-card__title">Receita conferida cliente por cliente</h3>
+        <p class="mw-card__text">Análise de <strong>mais de 400 clientes</strong> (MRR, churn, onboarding) revelou violações de precificação e faturamentos zerados em quatro linhas de produto.</p>
+        <div class="mw-card__tags">
+          <span class="mw-tag">Pandas</span>
+          <span class="mw-tag">PostgreSQL</span>
+        </div>
+      </article>
+
+      <article class="mw-card mw-card--interactive">
+        <span class="mw-card__kicker">Case 06 · Sites e plataformas</span>
+        <h3 class="mw-card__title">Presença digital para engenharia e construção</h3>
+        <p class="mw-card__text">Site institucional com biblioteca de componentes, SEO técnico e formulários integrados para captação de leads.</p>
+        <div class="mw-card__tags">
+          <span class="mw-tag">Next.js</span>
+          <span class="mw-tag">Tailwind</span>
+          <span class="mw-tag">Vercel</span>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 05 · Sobre (fundo claro) ─────────────────────────────────────── -->
+<section class="mw-section mw-section--light" id="sobre" data-theme="light">
+  <div class="mw-container mw-about">
+
+    <div class="mw-about__copy">
+      <span class="mw-eyebrow mw-eyebrow--plain">05 / Sobre a MWTECH</span>
+      <h2 class="mw-about__title">Tecnologia aplicada, com visão de negócio</h2>
+      <p class="mw-about__lead">A MWTECH nasce da prática de Mathias Waibel: cinco anos desenvolvendo sistemas, automações e infraestrutura dentro de empresas reais — de sistemas hospitalares e consultoria em plataformas corporativas a uma plataforma SaaS de business intelligence construída ponta a ponta.</p>
+      <p class="mw-about__text">Entregamos a solução completa: modelagem de dados, API em Django, interface em React e infraestrutura em Docker. Trabalhamos com um número reduzido de clientes por vez, o que permite atendimento direto com quem executa e decisões técnicas rápidas.</p>
+      <p class="mw-about__text">Formação em Análise e Desenvolvimento de Sistemas (FIAP) e Engenharia de Computação (Facens), com certificações em engenharia de prompt, IA para desenvolvedores e metodologias ágeis.</p>
+    </div>
+
+    <div class="mw-card mw-about__panel">
+      <div class="mw-stats">
+        <div class="mw-stat">
+          <span class="mw-stat__value">5</span>
+          <span class="mw-stat__label">anos desenvolvendo software</span>
+        </div>
+        <div class="mw-stat">
+          <span class="mw-stat__value">6</span>
+          <span class="mw-stat__label">frentes de atuação</span>
+        </div>
+        <div class="mw-stat">
+          <span class="mw-stat__value">400<span class="mw-stat__unit">+</span></span>
+          <span class="mw-stat__label">clientes analisados em dados de receita</span>
+        </div>
+        <div class="mw-stat">
+          <span class="mw-stat__value">19</span>
+          <span class="mw-stat__label">ferramentas expostas em servidor MCP próprio</span>
+        </div>
+      </div>
+
+      <hr class="mw-hairline">
+
+      <div class="mw-claims">
+        <span class="mw-claim"><svg class="mw-icon mw-icon--sm" aria-hidden="true"><use href="#i-user-round"/></svg>Atendimento direto com quem escreve o código</span>
+        <span class="mw-claim"><svg class="mw-icon mw-icon--sm" aria-hidden="true"><use href="#i-file-text"/></svg>Escopo, prazo e custo por escrito</span>
+        <span class="mw-claim"><svg class="mw-icon mw-icon--sm" aria-hidden="true"><use href="#i-shield-check"/></svg>Ambientes documentados, versionados e auditados</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 06 · Contato ─────────────────────────────────────────────────── -->
+<section class="mw-section mw-section--divided mw-grid-bg" id="contato">
+  <div class="mw-container mw-contact">
+
+    <div class="mw-contact__copy">
+      <span class="mw-eyebrow mw-eyebrow--plain">06 / Contato</span>
+      <h2 class="mw-section__title">Vamos entender seu problema</h2>
+      <p class="mw-contact__lead">Descreva a situação em poucas linhas. Respondemos em até 1 dia útil com os próximos passos — sem compromisso.</p>
+
+      <div class="mw-channels">
+        <a class="mw-channel" href="https://wa.me/5515991552928" target="_blank" rel="noopener">
+          <svg class="mw-icon" aria-hidden="true"><use href="#i-message-circle"/></svg>
+          <span class="mw-channel__body">
+            <span class="mw-channel__label">WhatsApp</span>
+            <span class="mw-channel__value">(15) 99155-2928</span>
+          </span>
+        </a>
+        <a class="mw-channel" href="mailto:mat.waibel@gmail.com">
+          <svg class="mw-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+          <span class="mw-channel__body">
+            <span class="mw-channel__label">E-mail</span>
+            <span class="mw-channel__value">mat.waibel@gmail.com</span>
+          </span>
+        </a>
+        <a class="mw-channel" href="https://linkedin.com/in/mathias-waibel" target="_blank" rel="noopener">
+          <svg class="mw-icon" aria-hidden="true"><use href="#i-link"/></svg>
+          <span class="mw-channel__body">
+            <span class="mw-channel__label">LinkedIn</span>
+            <span class="mw-channel__value">linkedin.com/in/mathias-waibel</span>
+          </span>
+        </a>
+        <div class="mw-channel">
+          <svg class="mw-icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+          <span class="mw-channel__body">
+            <span class="mw-channel__label">Base</span>
+            <span class="mw-channel__value">São Paulo — SP · atendimento remoto</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <form class="mw-card mw-card--rule mw-form" id="form-contato" novalidate>
+      <div class="mw-form__row">
+        <div class="mw-field">
+          <label class="mw-field__label" for="campo-nome">Nome</label>
+          <input class="mw-field__control" id="campo-nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required>
+        </div>
+        <div class="mw-field">
+          <label class="mw-field__label" for="campo-empresa">Empresa</label>
+          <input class="mw-field__control" id="campo-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nome da empresa">
+        </div>
+      </div>
+
+      <div class="mw-field">
+        <label class="mw-field__label" for="campo-email">E-mail corporativo</label>
+        <input class="mw-field__control" id="campo-email" name="email" type="email" autocomplete="email" placeholder="voce@empresa.com.br" aria-describedby="hint-email" required>
+        <span class="mw-field__hint" id="hint-email">Respondemos em até 1 dia útil.</span>
+      </div>
+
+      <div class="mw-field">
+        <label class="mw-field__label" for="campo-servico">Qual serviço?</label>
+        <span class="mw-select">
+          <select class="mw-field__control" id="campo-servico" name="servico" required>
+            <option value="" disabled selected>Selecione</option>
+            <option>Desenvolvimento de sistemas</option>
+            <option>Sites e plataformas</option>
+            <option>Automações e integrações</option>
+            <option>Infraestrutura e cloud</option>
+            <option>IA aplicada e agentes</option>
+            <option>Consultoria e diagnóstico</option>
+          </select>
+          <svg class="mw-icon mw-icon--sm mw-select__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </span>
+      </div>
+
+      <div class="mw-field">
+        <label class="mw-field__label" for="campo-mensagem">O que você precisa resolver?</label>
+        <textarea class="mw-field__control" id="campo-mensagem" name="mensagem" rows="4" placeholder="Ex.: nosso controle de estoque é feito em planilhas e o faturamento é lançado duas vezes." required></textarea>
+      </div>
+
+      <div class="mw-form__footer">
+        <button class="mw-btn mw-btn--primary mw-btn--lg" type="submit">Enviar mensagem</button>
+        <span class="mw-badge"><span class="mw-badge__dot" aria-hidden="true"></span>Resposta em até 1 dia útil</span>
+      </div>
+
+      <p class="mw-form__status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ── Rodapé ───────────────────────────────────────────────────────── -->
+<footer class="mw-footer">
+  <div class="mw-container mw-footer__inner">
+    <div class="mw-footer__brand">
+      <span class="mw-footer__marks">
+        <img src="assets/mw-symbol-mono.svg" alt="" width="190" height="190">
+        <img src="assets/mw-wordmark.svg" alt="MWTECH" width="290" height="42">
+      </span>
+      <span class="mw-footer__text">Sistemas, automações, agentes de IA, infraestrutura e consultoria técnica para operações que precisam funcionar.</span>
+    </div>
+    <span class="mw-footer__signature">MWTECH · Tecnologia construída para funcionar</span>
+  </div>
+</footer>
+
+</body>
+</html>

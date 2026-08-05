@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap.xml — mwaibel.com.br
+     A LP é uma página só; as seções são âncoras dentro dela, e âncora não
+     entra em sitemap (não é URL própria). Se a MWTECH ganhar páginas
+     separadas (blog, cases individuais), acrescentar um <url> por página e
+     manter o <lastmod> em dia a cada publicação. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://mwaibel.com.br/</loc>
+    <lastmod>2026-08-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

@@ -1,0 +1,17 @@
+/* MWTECH webfonts.
+   Nenhum binário de fonte foi entregue com o brief, então as três famílias
+   especificadas vêm do CDN do Google Fonts (são todas famílias open-source
+   hospedadas lá, ou seja, os arquivos autênticos — não substitutas).
+
+   O @import do design system foi promovido a <link rel="stylesheet"> no
+   <head> do index.html: um @import dentro de um CSS já linkado serializa o
+   download (CSS → CSS → fonte) e atrasa a primeira renderização.
+   Se a MWTECH licenciar/self-hostar essas fontes, coloque os .woff2 em
+   assets/fonts/, troque o <link> por @font-face aqui e mantenha as variáveis
+   abaixo intactas. */
+
+:root {
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
