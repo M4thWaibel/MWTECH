@@ -89,6 +89,10 @@ O que está implementado, e por quê:
 - **Negociação de Markdown** — `Accept: text/markdown` em `/` devolve o
   `index.md` com `Content-Type: text/markdown; charset=utf-8` e
   `Vary: Accept`; navegador continua recebendo HTML.
+- **Link headers** (RFC 8288) — `rel="canonical"` e `rel="alternate"` para a
+  versão markdown. Só relações registradas na IANA, apontando para recursos
+  que existem. É o que torna a negociação de conteúdo *anunciada*: sem o
+  `alternate`, o `/index.md` só é achado por quem adivinha o header `Accept`.
 
 O `index.md` é **gerado**, nunca editado à mão:
 
@@ -103,22 +107,36 @@ descreve uma página inexistente é pior do que markdown nenhum.
 
 ### O que foi deliberadamente NÃO implementado
 
-Um scanner de "agent readiness" apontou mais dez itens. Eles pressupõem um
-produto SaaS com API, e este site é institucional de uma página:
+Um scanner de "agent readiness" apontou mais itens. Eles pressupõem um produto
+SaaS com API, e este site é institucional de uma página. Ficaram de fora em
+três categorias:
 
-`Link` headers (RFC 8288), API catalog (RFC 9727), OAuth/OIDC discovery
-(RFC 8414), OAuth Protected Resource (RFC 9728), `auth.md`, MCP Server Card,
-índice de Agent Skills, WebMCP e DNS-AID.
+**Impossíveis sem mentir** — OAuth/OIDC discovery (RFC 8414), OAuth Protected
+Resource (RFC 9728) e `auth.md`. Esses arquivos declaram endpoints que um
+agente vai *chamar* (`authorization_endpoint`, `token_endpoint`, `jwks_uri`).
+Sem um servidor de autorização atrás, não é metadado incompleto: é um fluxo de
+autenticação que trava no primeiro request. Não existe versão honesta deles
+sem o serviço.
 
-Publicar esses arquivos vazios ou apontando para endpoints inexistentes é
-**pior** que a ausência deles: em vez de "não anuncia nada", o site passa a
-anunciar recursos que retornam 404 quando um agente tenta usá-los. Se algum
-dia a MWTECH expuser uma API pública ou um servidor MCP neste domínio, aí sim
-valem — junto com o serviço que eles descrevem, não antes.
+**Destravam só depois de construir o serviço** — API catalog (RFC 9727) exige
+uma API; MCP Server Card exige um servidor MCP público neste domínio; WebMCP
+exige que o formulário de contato tenha um endpoint real (hoje ele monta um
+`mailto:`, e uma ferramenta de agente que abre o cliente de e-mail do usuário
+não serve para nada). Nessa ordem fazem sentido; invertidos, são enfeite.
 
-O DNS-AID tem ainda um impedimento próprio: é um draft do IETF que exige
-registros SVCB/HTTPS (ausentes do editor de DNS do hPanel) e DNSSEC, que num
-`.com.br` se configura no Registro.br.
+**Bloqueado por infraestrutura** — DNS-AID é um draft do IETF que exige
+registros SVCB/HTTPS, ausentes do editor de DNS do hPanel, e DNSSEC, que num
+`.com.br` se configura no Registro.br. E mesmo vencendo os dois, apontaria
+para um endpoint de agente que não existe.
+
+**Possível, mas ruído** — índice de Agent Skills (RFC v0.2.0 da Cloudflare) é
+o único que seria tecnicamente honesto sem construir nada, já que são arquivos
+estáticos. Mas o conteúdo real seria "para contratar a MWTECH, escreva para X"
+— marketing embalado como skill, com adoção praticamente nula hoje.
+
+A regra que separa os grupos: publicar metadado apontando para o vazio é
+**pior** que a ausência dele. Em vez de "não anuncia nada", o site passa a
+anunciar recursos que retornam 404 quando um agente tenta usá-los.
 
 ## Publicar
 
