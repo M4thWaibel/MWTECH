@@ -17,7 +17,7 @@ HOST="${MWTECH_HOST:-vps-pessoal}"
 DEST="${MWTECH_DEST:-/var/www/mwtech}"
 
 # O conteúdo publicável — tudo que não está aqui não sobe.
-CONTEUDO=(index.html index.md robots.txt sitemap.xml assets styles scripts)
+CONTEUDO=(index.html index.md robots.txt sitemap.xml assets styles scripts vps-pessoal)
 
 cd "$(dirname "$0")/.."
 
